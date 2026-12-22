@@ -1,0 +1,14 @@
+{
+  "name": "cabut",
+  "private": true,
+  "type": "module",
+  "workspaces": ["sdk", "web"],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "test": "node --test sdk/test/*.test.js",
+    "test:contract": "cd contract && cargo test",
+    "judge": "node scripts/judge.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

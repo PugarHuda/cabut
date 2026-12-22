@@ -1,0 +1,10 @@
+{
+  "name": "cabut-sdk",
+  "version": "0.1.0",
+  "description": "Cards an ordinary Stellar account signs in advance: close approvals and move tokens to one chosen address.",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js", "README.md"],
+  "license": "MIT",
+  "peerDependencies": { "@stellar/stellar-sdk": "^17.5.0" }
+}
