@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make a card | Cabut</title>
+  <meta name="description" content="Choose where your money should go in an emergency, then sign once." />
+  <meta name="theme-color" content="#dfe7ea" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><a class="brand" href="index.html">Cabut</a>
+    <nav aria-label="Main"><a href="make.html">Make a card</a><a href="use.html">Use a card</a><a href="mine.html">My cards</a></nav>
+    <span class="net">Testnet</span></header>
+  <main id="main">
+    <h1>Make a card</h1>
+    <p class="lead">You sign once. Nothing is sent, and your money stays where it is.</p>
+    <form id="form" novalidate>
+      <fieldset class="panel" id="s1"><legend>1. Your account</legend>
+        <div id="who"><p class="acts"><button type="button" class="btn" id="connect">Connect a wallet</button><button type="button" class="btn quiet" id="temp">Use a test account</button></p></div>
+      </fieldset>
+      <fieldset class="panel" id="s2" hidden><legend>2. Where the money goes</legend>
+        <label for="to">Receiving address</label>
+        <input id="to" autocomplete="off" spellcheck="false" placeholder="G..." aria-describedby="tohelp" />
+        <p class="help" id="tohelp">An account you or your heir controls, whose key is kept somewhere else. Not an exchange deposit address: those often need a memo, which a card cannot carry.</p>
+        <p id="demoSafe" hidden><button type="button" class="link" id="makeSafe">Make a test address for me</button></p>
+        <div id="toState" role="status"></div>
+      </fieldset>
+      <fieldset class="panel" id="s3" hidden><legend>3. When it works</legend>
+        <label for="wait">Waiting time after someone starts it</label>
+        <select id="wait"><option value="0">None: it works at once</option><option value="60">1 minute (to try it out)</option><option value="86400">1 day</option><option value="604800">7 days</option><option value="2592000">30 days</option></select>
+        <p class="help" id="waithelp"></p>
+        <label for="guardians">People who must agree first (optional)</label>
+        <textarea id="guardians" rows="3" spellcheck="false" placeholder="One address per line" aria-describedby="ghelp"></textarea>
+        <p class="help" id="ghelp">With guardians, a card on its own is not enough.</p>
+        <div id="needRow" hidden><label for="need">How many of them</label><input id="need" type="number" min="1" value="2" /></div>
+      </fieldset>
+      <fieldset class="panel" id="s4" hidden><legend>4. What it covers</legend><div id="covers"></div></fieldset>
+      <p class="acts" id="signRow" hidden><button class="btn big" id="sign">Sign the card</button></p>
+      <div id="msg" role="alert"></div>
+    </form>
+    <section id="done" hidden></section>
+  </main>
+  <footer><p>Testnet only. The contract has no admin and cannot be upgraded, and nobody outside this project has reviewed it yet.</p>
+    <p><a href="https://github.com/PugarHuda/cabut">Source code</a> <a id="contract" target="_blank" rel="noopener">Contract</a> <a href="https://github.com/PugarHuda/cabut/blob/main/docs/card-format.md">Card format</a></p></footer>
+  <script type="module" src="/src/make.js"></script>
+</body>
+</html>

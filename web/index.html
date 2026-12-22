@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cabut: an emergency card for your Stellar account</title>
+  <meta name="description" content="Sign one card while all is well. If you lose your key, anyone you gave it to can move your money to your own safe address, and nowhere else." />
+  <meta name="theme-color" content="#dfe7ea" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><a class="brand" href="index.html">Cabut</a>
+    <nav aria-label="Main"><a href="make.html">Make a card</a><a href="use.html">Use a card</a><a href="mine.html">My cards</a></nav>
+    <span class="net">Testnet</span></header>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>A spare key you can safely give away</h1>
+        <p class="lead">Sign one card while all is well and hand it to someone. If you lose your phone or your key, they send it, and your money moves to the safe address you chose. It cannot go anywhere else.</p>
+        <p class="acts"><a class="btn" href="#try">Try it now</a><a class="btn quiet" href="make.html">Make a card</a></p>
+      </div>
+      <figure class="specimen" aria-label="A drawing of a card with a pull tab">
+        <svg viewBox="0 0 360 250" role="img" aria-hidden="true">
+          <rect x="3" y="3" width="354" height="244" rx="16" fill="#fff" stroke="#17212b" stroke-width="5"/>
+          <path d="M3 62h354" stroke="#17212b" stroke-width="5"/>
+          <text x="22" y="43" class="svgt">IN CASE OF EMERGENCY</text>
+          <g fill="none" stroke="#17212b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="28" y="96" width="56" height="94" rx="9"/><path d="M48 176h16"/><path d="M22 90l68 106" stroke="#e2341d"/>
+            <path d="M108 143h40m-13-13 13 13-13 13"/>
+            <rect x="170" y="104" width="62" height="78" rx="6"/><path d="M182 118h16v16h-16zM204 152h16v16h-16zM182 152h8M212 120h8v14"/>
+            <path d="M244 143h30m-12-12 12 12-12 12" stroke="#00835a"/>
+          </g>
+          <path d="M288 128l22-18 22 18v46h-44z" fill="#00835a"/><path d="M300 152l8 8 14-16" fill="none" stroke="#fff" stroke-width="5"/>
+          <text x="56" y="220" class="svgs" text-anchor="middle">Phone lost</text><text x="201" y="220" class="svgs" text-anchor="middle">Card sent</text><text x="307" y="220" class="svgs" text-anchor="middle">Money safe</text>
+        </svg>
+      </figure>
+    </section>
+
+    <section id="try" class="panel" aria-labelledby="tryh">
+      <h2 id="tryh">Lose a phone on purpose</h2>
+      <p>This runs on the real Stellar test network with throwaway accounts. No wallet needed, and it takes under a minute.</p>
+      <ol class="demo" id="demo">
+        <li data-step="0"><b>Rina opens an account</b><span>Test money arrives in it.</span></li>
+        <li data-step="1"><b>Rina signs a card</b><span>Nothing is sent, and the money stays put.</span></li>
+        <li data-step="2"><b>The phone is gone, and so is the key</b><span>Rina's sister still has the card.</span></li>
+        <li data-step="3"><b>A thief changes the address on the card</b><span>The network should refuse it.</span></li>
+        <li data-step="4"><b>Rina's sister sends the real card</b><span>She pays the fee and never touches the money.</span></li>
+      </ol>
+      <p class="acts"><button class="btn" id="run">Start</button></p>
+      <div id="out" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="kinds">
+      <h2 id="kinds">Three ways to use a card</h2>
+      <div class="kinds">
+        <article><h3>For yourself</h3><p>Works at once and moves everything to another address of yours. For a lost phone, a lost key, or an app you no longer trust.</p><a href="make.html">Make an emergency card</a></article>
+        <article><h3>For someone you love</h3><p>Has to be started, then waits as long as you decide. You can stop it with one tap, so it only works when you can no longer answer.</p><a href="make.html?for=heir">Make a card for an heir</a></article>
+        <article><h3>For a team</h3><p>Needs two of three people to agree first. Nobody can act alone, and the treasury stays in its own account until then.</p><a href="make.html?for=team">Make a team card</a></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="facts">
+      <h2 id="facts">What a card can and cannot do</h2>
+      <div class="cols">
+        <div class="can"><h3>It can</h3><ul><li>Move the tokens you list, whatever the balance is by then</li><li>Close approvals you left open to apps</li><li>Bring back money lent out in Blend first</li><li>Be sent by anyone, who also pays the fee</li></ul></div>
+        <div class="cannot"><h3>It cannot</h3><ul><li>Send money to any address but the one you signed</li><li>Be used twice, or after it expires (about 170 days)</li><li>Win a race against a thief who already has your only key. Use an account with two keys for savings</li><li>Replace a backup of your safe address</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Testnet only. The contract has no admin and cannot be upgraded, and nobody outside this project has reviewed it yet.</p>
+    <p><a href="https://github.com/PugarHuda/cabut">Source code</a> <a id="contract" target="_blank" rel="noopener">Contract</a> <a href="https://github.com/PugarHuda/cabut/blob/main/docs/card-format.md">Card format</a></p></footer>
+  <script type="module" src="/src/home.js"></script>
+</body>
+</html>

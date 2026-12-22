@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My cards | Cabut</title>
+  <meta name="description" content="See which of your cards were started, and stop them." />
+  <meta name="theme-color" content="#dfe7ea" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><a class="brand" href="index.html">Cabut</a>
+    <nav aria-label="Main"><a href="make.html">Make a card</a><a href="use.html">Use a card</a><a href="mine.html">My cards</a></nav>
+    <span class="net">Testnet</span></header>
+  <main id="main">
+    <h1>My cards</h1>
+    <p class="lead">If someone starts a waiting card while you are fine, stop it here.</p>
+    <div class="panel"><label for="owner">Your account address</label><input id="owner" autocomplete="off" spellcheck="false" placeholder="G..." />
+      <p class="acts"><button class="btn" id="look">Show my cards</button><button class="btn quiet" id="connect">Connect a wallet</button></p></div>
+    <div id="msg" role="alert"></div>
+    <section id="list" aria-live="polite"></section>
+  </main>
+  <footer><p>Testnet only. The contract has no admin and cannot be upgraded, and nobody outside this project has reviewed it yet.</p>
+    <p><a href="https://github.com/PugarHuda/cabut">Source code</a> <a id="contract" target="_blank" rel="noopener">Contract</a> <a href="https://github.com/PugarHuda/cabut/blob/main/docs/card-format.md">Card format</a></p></footer>
+  <script type="module" src="/src/mine.js"></script>
+</body>
+</html>
