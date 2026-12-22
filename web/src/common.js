@@ -41,7 +41,7 @@ export async function testAccount() {
 }
 
 let kit;
-/** Freighter, xBull, Lobstr and the others behind one picker, loaded only when somebody asks for it. */
+/** Varial (formerly Freighter), xBull, Lobstr and the others behind one picker, loaded only when somebody asks for it. */
 export async function connectWallet() {
   kit ??= (async () => {
     const [{ StellarWalletsKit }, { defaultModules }, { Networks }] = await Promise.all([import("@creit.tech/stellar-wallets-kit/sdk"), import("@creit.tech/stellar-wallets-kit/modules/utils"), import("@creit.tech/stellar-wallets-kit/types")]);
@@ -54,7 +54,7 @@ export async function connectWallet() {
     signTransaction: async (x) => (await k.signTransaction(x, on)).signedTxXdr,
     signAuthEntry: async (x) => {
       const r = await k.signAuthEntry(x, on);
-      if (!r.signedAuthEntry) throw new Error("This wallet cannot sign a card. Freighter can.");
+      if (!r.signedAuthEntry) throw new Error("This wallet cannot sign a card. Try Varial (formerly Freighter).");
       return Uint8Array.from(atob(r.signedAuthEntry), (c) => c.charCodeAt(0));
     },
   };

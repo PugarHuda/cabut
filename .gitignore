@@ -4,3 +4,4 @@ dist/
 .env*
 .vercel/
 *.log
+contract/test_snapshots/
