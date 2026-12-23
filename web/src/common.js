@@ -48,7 +48,10 @@ export async function connectWallet() {
     StellarWalletsKit.init({ modules: defaultModules(), network: Networks.TESTNET });
     return StellarWalletsKit;
   })();
-  const k = await kit, { address } = await k.authModal(), on = { networkPassphrase: TESTNET.passphrase, address };
+  const k = await kit, choice = k.authModal(), box = document.body.lastElementChild;
+  // opened a second time, the picker shows its list before it listens, and a quick click would be lost. Show it when it is ready
+  box.style.visibility = "hidden"; await k.refreshSupportedWallets(); await pause(100); box.style.visibility = "";
+  const { address } = await choice, on = { networkPassphrase: TESTNET.passphrase, address };
   return {
     address,
     signTransaction: async (x) => (await k.signTransaction(x, on)).signedTxXdr,

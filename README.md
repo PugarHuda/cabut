@@ -13,6 +13,7 @@ npm install
 npm run judge          # five stories on testnet with fresh accounts, about a minute
 npm test               # the card format, offline
 npm run test:contract  # contract tests (Rust)
+npm run test:wallet    # stop, two keys and guardians on the live site, with a stand-in wallet
 npm run dev            # the site
 ```
 

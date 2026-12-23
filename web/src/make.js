@@ -63,7 +63,12 @@ $("form").onsubmit = (ev) => {
     const weight = draft.signatures.reduce((n, s) => n + (has.signers.find((x) => x.address === s.key)?.weight ?? 0), 0);
     if (weight < has.threshold) {
       for (const id of ["s2", "s3", "s4"]) $(id).disabled = true; // what was signed cannot change any more
-      $("msg").replaceChildren(note("", "First signature added. Now connect the account's other key and sign again. ", el("button", { type: "button", className: "link", onclick: async () => { const s = await connectWallet(); if (!has.signers.some((x) => x.address === s.address)) return $("msg").append(note("bad", "That key does not belong to this account.")); const main = owner(); signer = s; $("msg").replaceChildren(note("good", `Ready to sign with ${short(s.address)} for ${short(main)}.`)); } }, "Connect the other key")));
+      const main = owner(), other = el("div", { role: "alert" });
+      $("msg").replaceChildren(note("", "First signature added. Now connect the account's other key and sign again. ", el("button", { type: "button", className: "link", onclick: (e) => busy(e.target, "Opening your wallet", other, async () => {
+        const s = await connectWallet();
+        if (!has.signers.some((x) => x.address === s.address)) throw new Error("That key does not belong to this account.");
+        signer = s; $("msg").replaceChildren(note("good", `Ready to sign with ${short(s.address)} for ${short(main)}.`));
+      }) }, "Connect the other key")), other);
       return;
     }
     await finish(await encodeCard(last.signed));
