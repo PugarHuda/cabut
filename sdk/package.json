@@ -6,5 +6,7 @@
   "exports": "./index.js",
   "files": ["index.js", "README.md"],
   "license": "MIT",
+  "homepage": "https://cabut.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/PugarHuda/cabut.git", "directory": "sdk" },
   "peerDependencies": { "@stellar/stellar-sdk": "^17.5.0" }
 }
